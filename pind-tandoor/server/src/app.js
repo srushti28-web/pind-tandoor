@@ -7,6 +7,7 @@ import { branchRoutes } from "./routes/branchRoutes.js";
 import { menuRoutes } from "./routes/menuRoutes.js";
 import { orderRoutes } from "./routes/orderRoutes.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
+import { connectDB } from "./config/db.js";
 
 const allowedOrigins = (process.env.CORS_ORIGIN ?? "http://localhost:5173")
   .split(",")
@@ -25,6 +26,20 @@ app.use(cors({
   allowedHeaders: ["Content-Type"],
 }));
 app.use(express.json({ limit: "20kb" }));
+
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("Database connection failed:", error.message);
+
+    res.status(503).json({
+      success: false,
+      message: "Database temporarily unavailable"
+    });
+  }
+});
 
 app.use("/api/branches", branchRoutes);
 app.use("/api/menu", menuRoutes);
