@@ -13,7 +13,7 @@ const allowedOrigins = (process.env.CORS_ORIGIN ?? "http://localhost:5173")
   .map((o) => o.trim())
   .filter(Boolean);
 
-export const app = express();
+const app = express();
 app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: { directives: { imgSrc: ["'self'", "data:", "https:"], frameSrc: ["https://www.google.com", "https://maps.google.com"] } } }));
 app.use(cors({
