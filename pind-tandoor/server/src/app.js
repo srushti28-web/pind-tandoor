@@ -37,3 +37,4 @@ if (existsSync(dist)) {
   app.use((req, res, next) => req.method === "GET" ? res.sendFile(path.join(dist, "index.html")) : next());
 }
 app.use(errorHandler);
+export default app;
