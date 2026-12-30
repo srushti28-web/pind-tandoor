@@ -1,0 +1,102 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #193b32;
+  --color-forest-dark: #122b24;
+  --color-cream: #f6ebd2;
+  --color-cream-soft: #fbf5e6;
+  --color-cream-deep: #ebdcc0;
+  --color-mustard: #d8ac55;
+  --color-terracotta: #a84f35;
+  --color-terracotta-dark: #8c3f28;
+  --color-charcoal: #292923;
+  --color-sage: #a9b49a;
+  --color-sage-soft: #d7decd;
+
+  --font-display: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--color-forest);
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-mustard);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-3 font-sans text-sm font-semibold tracking-wide text-cream-soft shadow-sm transition duration-200 hover:bg-terracotta-dark active:scale-[0.99] cursor-pointer disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest/30 bg-transparent px-6 py-3 font-sans text-sm font-semibold tracking-wide text-forest transition duration-200 hover:border-forest hover:bg-forest hover:text-cream cursor-pointer disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-mustard {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-mustard px-5 py-2.5 font-sans text-sm font-semibold tracking-wide text-forest-dark shadow-sm transition duration-200 hover:bg-[#c99b40] active:scale-[0.99] cursor-pointer;
+  }
+
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream/40 px-6 py-3 font-sans text-sm font-semibold tracking-wide text-cream transition duration-200 hover:border-mustard hover:bg-cream/10 cursor-pointer;
+  }
+
+  .card-heritage {
+    @apply rounded-2xl border border-forest/10 bg-cream-soft shadow-[0_8px_28px_-14px_rgba(25,59,50,0.18)] transition duration-300;
+  }
+
+  .field {
+    @apply mt-1.5 w-full rounded-xl border border-forest/20 bg-cream-soft px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/45 transition focus:border-forest focus:bg-white focus:outline-none;
+  }
+
+  .field-error {
+    @apply border-terracotta bg-[#fdf3ef] focus:border-terracotta;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.22em] text-terracotta;
+  }
+}
+
+/* Subtle Punjabi folk-art phulkari hairline divider */
+.phulkari-rule {
+  height: 6px;
+  background-image: repeating-linear-gradient(
+      135deg,
+      rgba(216, 172, 85, 0.9) 0 4px,
+      transparent 4px 10px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(168, 79, 53, 0.85) 0 4px,
+      transparent 4px 10px
+    );
+  background-color: var(--color-forest);
+}
