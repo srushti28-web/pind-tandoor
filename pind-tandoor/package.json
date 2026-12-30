@@ -1,6 +1,7 @@
 {
   "name": "pind-tandoor",
   "private": true,
+  "type": "module",
   "workspaces": [
     "server",
     "client"
